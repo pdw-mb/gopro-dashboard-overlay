@@ -491,7 +491,7 @@ class Widgets:
             rotate=battrib(element, "rotate", d=True)
         )
 
-    @allow_attributes({"x", "y", "size", "corner_radius", "opacity", "fill", "line-width", "loc-fill", "loc-outline", "loc-size"})
+    @allow_attributes({"x", "y", "size", "corner_radius", "opacity", "track_only", "fill", "line-width", "loc-fill", "loc-outline", "loc-size"})
     def create_journey_map(self, element: ET.Element, entry, **kwargs) -> Widget:
         return journey_map(
             at(element),
@@ -506,7 +506,8 @@ class Widgets:
             line_width=iattrib(element, "line-width", d=4),
             marker_fill=rgbattr(element, "loc-fill", d=(0, 0, 255)),
             marker_outline=rgbattr(element, "loc-outline", d=(0, 0, 0)),
-            marker_size=iattrib(element, "loc-size", d=6)
+            marker_size=iattrib(element, "loc-size", d=6),
+            track_only=battrib(element, "track_only", d=False)
         )
 
     @allow_attributes({"size", "zoom", "fill", "line-width", "loc-fill", "loc-outline", "loc-size"})

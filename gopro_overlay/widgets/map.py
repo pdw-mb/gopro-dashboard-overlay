@@ -84,7 +84,7 @@ class MaybeRoundedBorder:
 class JourneyMap(Widget):
     def __init__(self, timeseries, at, location, renderer, size=256, corner_radius=None, opacity=0.7,
                  privacy_zone=NoPrivacyZone(), line_fill=(255, 0, 0), line_width=4,
-                 marker_fill=(0, 0, 255), marker_outline=(0, 0, 0), marker_size=6):
+                 marker_fill=(0, 0, 255), marker_outline=(0, 0, 0), marker_size=6, track_only=False):
         self.timeseries = timeseries
         self.privacy_zone = privacy_zone
         self.at = at
@@ -99,6 +99,7 @@ class JourneyMap(Widget):
         self.marker_size = marker_size
         self.map = None
         self.image = None
+        self.track_only = track_only
 
     def _init_maybe(self):
         if self.map is None:
@@ -121,12 +122,18 @@ class JourneyMap(Widget):
                 epsilon=1
             )
 
-            image = self.renderer(self.map)
+            if self.track_only:
+                image = Image.new("RGBA", (self.size, self.size), (0, 0, 0, 0))
+            else:
+                image = self.renderer(self.map)
 
             draw = ImageDraw.Draw(image)
             draw_journey_line(draw, plots, self.line_fill, self.line_width)
 
-            self.image = self.border.rounded(image)
+            if self.track_only:
+                self.image = image
+            else:
+                self.image = self.border.rounded(image)
 
     def draw(self, image: Image, draw: ImageDraw):
         self._init_maybe()
